@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moli, Bilanciamento, Molarità e Calcolo Stechiometrico — Lezione Interattiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Source Serif 4', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Palette cromatica per sezione/tema */
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --text-main: #0F172A;
+      --text-body: #1E293B;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      /* Accenti didattici */
+      --accent-blue: #2563EB;
+      --accent-blue-soft: #EFF6FF;
+      --accent-blue-border: #BFDBFE;
+
+      --accent-amber: #D97706;
+      --accent-amber-soft: #FFFBEB;
+      --accent-amber-border: #FDE68A;
+
+      --accent-teal: #0D9488;
+      --accent-teal-soft: #F0FDFA;
+      --accent-teal-border: #99F6E4;
+
+      --accent-emerald: #059669;
+      --accent-emerald-soft: #ECFDF5;
+      --accent-emerald-border: #A7F3D0;
+
+      --accent-rose: #E11D48;
+      --accent-rose-soft: #FFF1F2;
+      --accent-rose-border: #FECDD3;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-float: 0 20px 35px -10px rgba(15, 23, 42, 0.18), 0 8px 16px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra di avanzamento lettura superiore */
+    .reading-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3.5px;
+      background: linear-gradient(90deg, #2563EB, #0D9488, #D97706);
+      z-index: 1000;
+      transition: width 0.12s ease-out;
+    }
+
+    /* Header lezione */
+    header.lesson-header {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #FFFFFF;
+      border-bottom: 1px solid #334155;
+      padding: 36px 24px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    header.lesson-header::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(37,99,235,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .lesson-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93C5FD;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    header.lesson-header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 18px 0;
+      color: #FFFFFF;
+      letter-spacing: -0.015em;
+    }
+    .objectives-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 4px solid #38BDF8;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 14.5px;
+      color: #E2E8F0;
+      backdrop-filter: blur(6px);
+    }
+    .objectives-box strong { color: #FFFFFF; }
+    .objectives-box ul {
+      margin: 6px 0 0 0;
+      padding-left: 20px;
+    }
+    .objectives-box li { margin-bottom: 4px; }
+
+    /* Layout principale */
+    .layout-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 110px;
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Indice laterale */
+    nav.toc-sidebar {
+      position: sticky;
+      top: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toc-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin: 0 0 10px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-body);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+    }
+    .toc-list a .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+    .toc-list a .nav-dot.blue { background: var(--accent-blue); }
+    .toc-list a .nav-dot.amber { background: var(--accent-amber); }
+    .toc-list a .nav-dot.teal { background: var(--accent-teal); }
+    .toc-list a:hover {
+      background: var(--bg-subtle);
+      color: var(--accent-blue);
+    }
+    .toc-list a.active {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    /* Sezioni didattiche */
+    main.lesson-content {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    section.lesson-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--accent-blue);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 24px;
+    }
+    section.lesson-section[data-theme="amber"] { border-top-color: var(--accent-amber); }
+    section.lesson-section[data-theme="teal"] { border-top-color: var(--accent-teal); }
+    section.lesson-section[data-theme="emerald"] { border-top-color: var(--accent-emerald); }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    section.lesson-section h2 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-main);
+    }
+    .section-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue-border);
+      white-space: nowrap;
+    }
+    section.lesson-section[data-theme="amber"] .section-pill {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      border-color: var(--accent-amber-border);
+    }
+    section.lesson-section[data-theme="teal"] .section-pill {
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      border-color: var(--accent-teal-border);
+    }
+
+    p.prose {
+      margin: 0 0 16px 0;
+      max-width: 72ch;
+    }
+    p.prose:last-child { margin-bottom: 0; }
+
+    /* Callout semantici */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin: 18px 0;
+      border: 1px solid var(--border-light);
+      border-left-width: 4px;
+      font-size: 15px;
+    }
+    .callout-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .callout p { margin: 0 0 8px 0; }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .callout-def {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue-border);
+      border-left-color: var(--accent-blue);
+    }
+    .callout-def .callout-title { color: #1D4ED8; }
+
+    .callout-rule {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber-border);
+      border-left-color: var(--accent-amber);
+    }
+    .callout-rule .callout-title { color: #B45309; }
+
+    .callout-example {
+      background: var(--accent-teal-soft);
+      border-color: var(--accent-teal-border);
+      border-left-color: var(--accent-teal);
+    }
+    .callout-example .callout-title { color: #0F766E; }
+
+    .callout-warning {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose-border);
+      border-left-color: var(--accent-rose);
+    }
+    .callout-warning .callout-title { color: #BE123C; }
+
+    /* Step-by-step timeline per regole e meccanismi */
+    .step-timeline {
+      list-style: none;
+      margin: 14px 0 6px 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-timeline li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .callout-example .step-num { background: var(--accent-teal); }
+
+    /* Palcoscenico SVG */
+    .svg-stage {
+      margin: 22px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .svg-stage.single-col {
+      grid-template-columns: 1fr;
+    }
+    .svg-card {
+      background: #FAFAF9;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: box-shadow 0.15s ease;
+    }
+    .svg-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+    .svg-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 8px;
+    }
+    .svg-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0;
+    }
+    .svg-viewport {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .svg-viewport svg.chem-svg {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      display: block;
+    }
+    .svg-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Pulsanti UI */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { background: var(--bg-subtle); border-color: #94A3B8; }
+    .btn.active {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      border-color: var(--accent-blue);
+    }
+    .btn-sm { padding: 4px 8px; font-size: 11.5px; }
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      border-color: var(--accent-blue);
+    }
+    .btn-primary:hover { background: #1D4ED8; }
+    .btn-emerald {
+      background: var(--accent-emerald);
+      color: #FFFFFF;
+      border-color: var(--accent-emerald);
+    }
+    .btn-emerald:hover { background: #047857; }
+
+    /* Quiz interattivo */
+    .quiz-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+    .quiz-question {
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 12px 0;
+      font-size: 15.5px;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 14.5px;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .quiz-option:hover { border-color: var(--accent-blue); }
+    .quiz-option.selected {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+    }
+    .quiz-feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+    }
+    .quiz-feedback.correct {
+      display: block;
+      background: var(--accent-emerald-soft);
+      color: #065F46;
+      border: 1px solid var(--accent-emerald-border);
+    }
+    .quiz-feedback.incorrect {
+      display: block;
+      background: var(--accent-rose-soft);
+      color: #9F1239;
+      border: 1px solid var(--accent-rose-border);
+    }
+
+    /* =====================================================================
+       DOCK EDITOR DOCENTE (attivabile con Alt+D o #edit, NASCOSTO di default)
+       ===================================================================== */
+    .teacher-dock {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      color: #F8FAFC;
+      border: 1px solid #334155;
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-float);
+      font-size: 13px;
+      max-width: 540px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    body.teacher-mode .teacher-dock {
+      display: flex;
+    }
+    .teacher-dock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 8px;
+    }
+    .teacher-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #38BDF8;
+    }
+    .teacher-dock-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .teacher-dock .btn {
+      background: #1E293B;
+      color: #F8FAFC;
+      border-color: #475569;
+    }
+    .teacher-dock .btn:hover { background: #334155; }
+    .teacher-dock .btn-primary {
+      background: #2563EB;
+      border-color: #3B82F6;
+    }
+    .teacher-dock .btn-emerald {
+      background: #059669;
+      border-color: #10B981;
+    }
+    .teacher-status {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #94A3B8;
+    }
+
+    /* Evidenziazione elementi modificabili in modalità docente */
+    body.teacher-mode [data-editable="true"] {
+      cursor: pointer;
+      transition: outline 0.12s ease, opacity 0.12s ease;
+    }
+    body.teacher-mode [data-editable="true"]:hover {
+      outline: 2px dashed #38BDF8;
+      outline-offset: 2px;
+    }
+    body.teacher-mode [data-editable="true"].is-selected {
+      outline: 2.5px solid #F59E0B !important;
+      outline-offset: 2px;
+    }
+    body.teacher-mode [contenteditable="true"]:focus {
+      outline: 2px solid #38BDF8;
+      outline-offset: 4px;
+      border-radius: 4px;
+      background-color: rgba(56, 189, 248, 0.06);
+    }
+
+    /* Responsive & Print */
+    @media (max-width: 860px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+      nav.toc-sidebar {
+        position: static;
+      }
+      section.lesson-section {
+        padding: 20px;
+      }
+    }
+    @media print {
+      .reading-progress-bar, nav.toc-sidebar, .svg-controls, .teacher-dock, [data-export-png], .quiz-check-btn {
+        display: none !important;
+      }
+      body { background: #FFFFFF; font-size: 11pt; }
+      header.lesson-header { background: #FFFFFF !important; color: #000000 !important; border-bottom: 2px solid #000; padding: 12px 0; }
+      header.lesson-header h1 { color: #000000 !important; }
+      .objectives-box { background: #F8FAFC !important; color: #000000 !important; border-color: #CBD5E1; }
+      .objectives-box strong { color: #000000 !important; }
+      .layout-grid { display: block; padding: 0; }
+      section.lesson-section {
+        border: none;
+        border-top: 2px solid #000;
+        box-shadow: none;
+        padding: 12px 0;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra avanzamento lettura -->
+  <div class="reading-progress-bar" id="readingProgressBar"></div>
+
+  <!-- Header della lezione -->
+  <header class="lesson-header">
+    <div class="header-inner">
+      <div class="lesson-meta">Chimica Studio &bull; 2ª ITIS – Chimica, Materiali e Biotecnologie (1 ora)</div>
+      <h1 data-editable-text="true">Moli, Bilanciamento, Molarità e Calcolo Stechiometrico</h1>
+      <div class="objectives-box" data-editable-text="true">
+        <strong>Obiettivi didattici:</strong>
+        <ul>
+          <li>Calcolare la quantità chimica in moli (<em>n</em>) a partire dalla massa (<em>m</em>) e dalla massa molare (<em>M</em>).</li>
+          <li>Bilanciare un'equazione chimica rispettando la legge di conservazione della massa.</li>
+          <li>Determinare e applicare la concentrazione molare (<em>M</em> o <em>c<sub>M</sub></em>) nelle soluzioni acquose.</li>
+          <li>Risolvere problemi stechiometrici completi collegando massa, molarità e rapporti molari.</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout principale -->
+  <div class="layout-grid">
+    <!-- Indice laterale -->
+    <nav class="toc-sidebar" aria-label="Indice della lezione">
+      <p class="toc-title">Indice della lezione</p>
+      <ul class="toc-list">
+        <li><a href="#sec-mole"><span class="nav-dot blue"></span>1. Mole e Massa Molare</a></li>
+        <li><a href="#sec-bilanciamento"><span class="nav-dot amber"></span>2. Bilanciamento</a></li>
+        <li><a href="#sec-molarita"><span class="nav-dot teal"></span>3. Molarità</a></li>
+        <li><a href="#sec-stechiometria"><span class="nav-dot blue"></span>4. Calcolo Stechiometrico</a></li>
+      </ul>
+    </nav>
+
+    <!-- Contenuto principale -->
+    <main class="lesson-content" id="lesson-main">
+
+      <!-- SEZIONE 1: La Mole e la Massa Molare -->
+      <section id="sec-mole" class="lesson-section" data-theme="blue">
+        <div class="section-header-row">
+          <h2>1. La Mole e la Massa Molare</h2>
+          <span class="section-pill">Modulo 1</span>
+        </div>
+
+        <p class="prose">
+          In chimica non possiamo contare direttamente gli atomi o le molecole perché sono troppo piccoli. Usiamo quindi un'unità di misura macroscopica chiamata <strong>mole</strong> (mol). Una mole contiene sempre lo stesso numero di entità elementari, pari alla <strong>costante di Avogadro</strong> (<em>N<sub>A</sub></em> = 6,022 &times; 10<sup>23</sup> mol<sup>&minus;1</sup>).
+        </p>
+
+        <div class="callout callout-def">
+          <div class="callout-title">📘 Definizione – Massa Molare (<em>M</em>)</div>
+          <p>La <strong>massa molare</strong> (<em>M</em>) è la massa in grammi di una mole di sostanza. Si esprime in g/mol e coincide numericamente con la massa atomica relativa (<em>A<sub>r</sub></em>) o molecolare relativa (<em>M<sub>r</sub></em>) letta sulla tavola periodica.</p>
+          <p><strong>Formula fondamentale:</strong> <code>n = m / M</code> (dove <em>n</em> = quantità chimica in mol, <em>m</em> = massa del campione in g, <em>M</em> = massa molare in g/mol).</p>
+        </div>
+
+        <div class="svg-stage single-col">
+          <div class="svg-card">
+            <div class="svg-card-header">
+              <h3 class="svg-card-title">Figura 1: Schema operativo per le conversioni tra massa, moli e numero di particelle</h3>
+              <button type="button" class="btn btn-sm" data-export-png>📷 PNG 300 DPI</button>
+            </div>
+            <div class="svg-viewport">
+              <svg id="fig-01-triangolo-moli" class="chem-svg" role="img" aria-label="Schema operativo per le conversioni tra massa, moli e numero di particelle" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrow-forward" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563EB" />
+                  </marker>
+                  <marker id="arrow-backward" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#DC2626" />
+                  </marker>
+                  <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+                    <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.08" />
+                  </filter>
+                </defs>
+                <g class="layer-backbone">
+                  <rect x="10" y="10" width="620" height="260" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" data-editable="true" />
+                  <rect x="40" y="85" width="135" height="95" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="2" filter="url(#shadow)" data-editable="true" />
+                  <rect x="252" y="85" width="135" height="95" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow)" data-editable="true" />
+                  <rect x="465" y="85" width="135" height="95" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="2" filter="url(#shadow)" data-editable="true" />
+                </g>
+                <g class="layer-chain">
+                  <path d="M 183 115 L 243 115" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-forward)" data-editable="true" />
+                  <path d="M 243 150 L 183 150" fill="none" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrow-backward)" data-editable="true" />
+                  <path d="M 395 115 L 456 115" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-forward)" data-editable="true" />
+                  <path d="M 456 150 L 395 150" fill="none" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrow-backward)" data-editable="true" />
+                </g>
+                <g class="layer-numbering">
+                  <text x="320" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle" data-editable="true">LE TRE GRANDEZZE CHIAVE DELLA MOLE</text>
+                  <text x="107" y="115" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#64748B" text-anchor="middle" data-editable="true">MASSA (m)</text>
+                  <text x="107" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#0F172A" text-anchor="middle" data-editable="true">g</text>
+                  <text x="107" y="162" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#64748B" text-anchor="middle" data-editable="true">grammi</text>
+                  <text x="320" y="115" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle" data-editable="true">QUANTITÀ (n)</text>
+                  <text x="320" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#1E40AF" text-anchor="middle" data-editable="true">mol</text>
+                  <text x="320" y="162" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="middle" data-editable="true">moli</text>
+                  <text x="532" y="115" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#64748B" text-anchor="middle" data-editable="true">NUMERO ENTITÀ (N)</text>
+                  <text x="532" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#0F172A" text-anchor="middle" data-editable="true">Atomi / Molecole</text>
+                  <text x="532" y="162" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="#64748B" text-anchor="middle" data-editable="true">N = n × N<tspan baseline-shift="sub" font-size="75%">A</tspan></text>
+                  <rect x="188" y="93" width="50" height="18" rx="4" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1" data-editable="true" />
+                  <text x="213" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#1D4ED8" text-anchor="middle" data-editable="true">: M</text>
+                  <rect x="188" y="154" width="50" height="18" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1" data-editable="true" />
+                  <text x="213" y="167" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#B91C1C" text-anchor="middle" data-editable="true">× M</text>
+                  <rect x="400" y="93" width="50" height="18" rx="4" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1" data-editable="true" />
+                  <text x="425" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#1D4ED8" text-anchor="middle" data-editable="true">× N<tspan baseline-shift="sub" font-size="75%">A</tspan></text>
+                  <rect x="400" y="154" width="50" height="18" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1" data-editable="true" />
+                  <text x="425" y="167" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#B91C1C" text-anchor="middle" data-editable="true">: N<tspan baseline-shift="sub" font-size="75%">A</tspan></text>
+                  <text x="320" y="215" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569" text-anchor="middle" data-editable="true">M = Massa molare (g/mol)  •  N<tspan baseline-shift="sub" font-size="75%">A</tspan> = Costante di Avogadro (6,022 × 10<tspan baseline-shift="super" font-size="75%">23</tspan> mol<tspan baseline-shift="super" font-size="75%">-1</tspan>)</text>
+                  <rect x="155" y="235" width="330" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" data-editable="true" />
+                  <text x="320" y="251" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1E293B" text-anchor="middle" data-editable="true">Formula principale: n = m / M  ⇒  m = n × M</text>
+                </g>
+              </svg>
+            </div>
+            <div class="svg-controls">
+              <button type="button" class="btn active" data-toggle-layer=".layer-chain">Frecce di conversione</button>
+              <button type="button" class="btn active" data-toggle-layer=".layer-numbering">Etichette e formule</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">⚠️ Attenzione all'errore tipico</div>
+          <p>Non confondere la <strong>massa molare</strong> (<em>M</em>, unità g/mol) con la <strong>molarità</strong> (<em>M</em> o <em>c<sub>M</sub></em>, unità mol/L). Nei calcoli indica sempre le unità di misura accanto ai numeri per evitare di scambiare le due grandezze.</p>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-question">Verifica rapida (Quiz 1): Quante moli corrispondono a 9,0 g di acqua (H<sub>2</sub>O, <em>M</em> = 18,0 g/mol)?</p>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q1" data-correct="true" data-feedback="Esatto! <em>n</em> = <em>m</em> / <em>M</em> = 9,0 g / 18,0 g/mol = 0,50 mol."> <span>0,50 mol</span></label>
+            <label class="quiz-option"><input type="radio" name="q1" data-correct="false" data-feedback="Attenzione: hai moltiplicato <em>m</em> per <em>M</em> invece di dividere."> <span>162 mol</span></label>
+            <label class="quiz-option"><input type="radio" name="q1" data-correct="false" data-feedback="Hai invertito il rapporto calcolando <em>M</em> / <em>m</em>."> <span>2,0 mol</span></label>
+          </div>
+          <button type="button" class="btn btn-primary quiz-check-btn" style="margin-top: 12px;">Verifica risposta</button>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SEZIONE 2: Bilanciamento delle Equazioni Chimiche -->
+      <section id="sec-bilanciamento" class="lesson-section" data-theme="amber">
+        <div class="section-header-row">
+          <h2>2. Bilanciamento delle Equazioni Chimiche</h2>
+          <span class="section-pill">Modulo 2</span>
+        </div>
+
+        <p class="prose">
+          Durante una reazione chimica gli atomi non si creano e non si distruggono, ma si riaggregano (legge di Lavoisier). Un'equazione chimica è <strong>bilanciata</strong> quando il numero di atomi di ciascun elemento è uguale tra reagenti e prodotti.
+        </p>
+
+        <div class="callout callout-rule">
+          <div class="callout-title">📏 Regola d'oro del bilanciamento</div>
+          <ol class="step-timeline">
+            <li><span class="step-num">1</span><div>Modifica <strong>solo i coefficienti stechiometrici</strong> posti davanti alle formule.</div></li>
+            <li><span class="step-num">2</span><div>Non alterare <strong>mai gli indici numerici</strong> al pedice delle formule (altrimenti cambi la sostanza).</div></li>
+            <li><span class="step-num">3</span><div>Bilancia per ultimi gli elementi che compaiono da soli (es. O<sub>2</sub>, H<sub>2</sub>, metalli puri).</div></li>
+          </ol>
+        </div>
+
+        <div class="svg-stage single-col">
+          <div class="svg-card">
+            <div class="svg-card-header">
+              <h3 class="svg-card-title">Figura 2: Bilanciamento della reazione tra acido cloridrico e idrossido di calcio</h3>
+              <button type="button" class="btn btn-sm" data-export-png>📷 PNG 300 DPI</button>
+            </div>
+            <div class="svg-viewport">
+              <svg id="fig-02-bilanciamento-reazione" class="chem-svg" role="img" aria-label="Bilanciamento della reazione tra acido cloridrico e idrossido di calcio" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <filter id="card-shadow" x="-3%" y="-3%" width="106%" height="106%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.06" />
+                  </filter>
+                </defs>
+                <g class="layer-backbone">
+                  <rect x="10" y="10" width="620" height="260" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" data-editable="true" />
+                  <rect x="25" y="45" width="265" height="95" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#card-shadow)" data-editable="true" />
+                  <rect x="30" y="50" width="255" height="22" rx="4" fill="#EFF6FF" data-editable="true" />
+                  <text x="157" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="middle" data-editable="true">REAGENTI</text>
+                  <rect x="350" y="45" width="265" height="95" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#card-shadow)" data-editable="true" />
+                  <rect x="355" y="50" width="255" height="22" rx="4" fill="#F0FDF4" data-editable="true" />
+                  <text x="482" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#15803D" text-anchor="middle" data-editable="true">PRODOTTI</text>
+                  <rect x="25" y="152" width="590" height="110" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2" data-editable="true" />
+                </g>
+                <g class="layer-numbering">
+                  <text x="65" y="105" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#4F46E5" text-anchor="middle" data-editable="true">2</text>
+                  <text x="105" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="600" fill="#0F172A" text-anchor="middle" data-editable="true">HCl</text>
+                  <text x="142" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400" fill="#94A3B8" text-anchor="middle" data-editable="true">+</text>
+                  <text x="160" y="105" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#94A3B8" text-anchor="middle" data-editable="true">1</text>
+                  <text x="220" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#0F172A" text-anchor="middle" data-editable="true">Ca(OH)<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+                  <path d="M 302 96 L 338 96" fill="none" stroke="#0F172A" stroke-width="2.5" data-editable="true" />
+                  <path d="M 334 92 L 341 96 L 334 100 Z" fill="#0F172A" data-editable="true" />
+                  <text x="368" y="105" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#94A3B8" text-anchor="middle" data-editable="true">1</text>
+                  <text x="420" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#0F172A" text-anchor="middle" data-editable="true">CaCl<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+                  <text x="465" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400" fill="#94A3B8" text-anchor="middle" data-editable="true">+</text>
+                  <text x="490" y="105" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#4F46E5" text-anchor="middle" data-editable="true">2</text>
+                  <text x="545" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#0F172A" text-anchor="middle" data-editable="true">H<tspan baseline-shift="sub" font-size="75%">2</tspan>O</text>
+                  <text x="320" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle" data-editable="true">BILANCIAMENTO: I COEFFICIENTI MOLTIPLICANO TUTTA LA MOLECOLA</text>
+                  <text x="320" y="171" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#475569" text-anchor="middle" data-editable="true">CONTEGGIO DEGLI ATOMI (REAGENTI vs PRODOTTI)</text>
+                  <rect x="40" y="180" width="560" height="18" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" data-editable="true" />
+                  <text x="120" y="193" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0F172A" data-editable="true">Calcio (Ca):</text>
+                  <text x="210" y="193" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#1E40AF" data-editable="true">1 atomo [da 1 Ca(OH)₂]</text>
+                  <text x="360" y="193" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0284C7" data-editable="true">=</text>
+                  <text x="385" y="193" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#15803D" data-editable="true">1 atomo [da 1 CaCl₂]</text>
+                  <text x="565" y="193" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#16A34A" data-editable="true">✓</text>
+                  <rect x="40" y="200" width="560" height="18" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" data-editable="true" />
+                  <text x="120" y="213" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0F172A" data-editable="true">Cloro (Cl):</text>
+                  <text x="210" y="213" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#1E40AF" data-editable="true">2 atomi [2 × 1 in HCl]</text>
+                  <text x="360" y="213" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0284C7" data-editable="true">=</text>
+                  <text x="385" y="213" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#15803D" data-editable="true">2 atomi [1 × 2 in CaCl₂]</text>
+                  <text x="565" y="213" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#16A34A" data-editable="true">✓</text>
+                  <rect x="40" y="220" width="560" height="18" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" data-editable="true" />
+                  <text x="120" y="233" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0F172A" data-editable="true">Idrogeno (H):</text>
+                  <text x="210" y="233" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#1E40AF" data-editable="true">4 atomi [2 in HCl + 2 in Ca(OH)₂]</text>
+                  <text x="360" y="233" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0284C7" data-editable="true">=</text>
+                  <text x="385" y="233" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#15803D" data-editable="true">4 atomi [2 × 2 in H₂O]</text>
+                  <text x="565" y="233" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#16A34A" data-editable="true">✓</text>
+                  <rect x="40" y="240" width="560" height="18" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" data-editable="true" />
+                  <text x="120" y="253" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0F172A" data-editable="true">Ossigeno (O):</text>
+                  <text x="210" y="253" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#1E40AF" data-editable="true">2 atomi [in Ca(OH)₂]</text>
+                  <text x="360" y="253" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0284C7" data-editable="true">=</text>
+                  <text x="385" y="253" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#15803D" data-editable="true">2 atomi [2 × 1 in H₂O]</text>
+                  <text x="565" y="253" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#16A34A" data-editable="true">✓</text>
+                </g>
+              </svg>
+            </div>
+            <div class="svg-controls">
+              <button type="button" class="btn active" data-toggle-layer=".layer-numbering">Coefficienti e conteggio atomi</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-question">Verifica rapida (Quiz 2): Quali sono i coefficienti corretti per bilanciare: <code>___ Fe + ___ O<sub>2</sub> &rarr; ___ Fe<sub>2</sub>O<sub>3</sub></code> ?</p>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q2" data-correct="true" data-feedback="Corretto! 4 atomi di Fe e 6 atomi di O formano 2 unità di Fe<sub>2</sub>O<sub>3</sub>."> <span>4, 3, 2</span></label>
+            <label class="quiz-option"><input type="radio" name="q2" data-correct="false" data-feedback="Con 2 Fe e 3 O<sub>2</sub> avresti 6 atomi di ossigeno a sinistra ma solo 3 a destra."> <span>2, 3, 1</span></label>
+            <label class="quiz-option"><input type="radio" name="q2" data-correct="false" data-feedback="Controlla gli atomi di ossigeno: 3 &times; 2 = 6 a sinistra, mentre 2 &times; 3 = 6 a destra."> <span>2, 2, 1</span></label>
+          </div>
+          <button type="button" class="btn btn-primary quiz-check-btn" style="margin-top: 12px;">Verifica risposta</button>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SEZIONE 3: La Concentrazione Molare (Molarità) -->
+      <section id="sec-molarita" class="lesson-section" data-theme="teal">
+        <div class="section-header-row">
+          <h2>3. La Concentrazione Molare (Molarità)</h2>
+          <span class="section-pill">Modulo 3</span>
+        </div>
+
+        <p class="prose">
+          In laboratorio quasi tutte le reazioni avvengono in soluzione acquosa. Per sapere quanto soluto è presente in un certo volume di soluzione usiamo la <strong>molarità</strong> (<em>c<sub>M</sub></em> o <em>M</em>).
+        </p>
+
+        <div class="callout callout-def">
+          <div class="callout-title">📘 Definizione – Molarità (<em>c<sub>M</sub></em>)</div>
+          <p>La <strong>molarità</strong> indica il numero di moli di soluto disciolte in 1 litro (1 dm<sup>3</sup>) di soluzione: <code>c<sub>M</sub> = n<sub>soluto</sub> / V<sub>soluzione (L)</sub></code></p>
+          <p><strong>Formule inverse utili:</strong> <code>n = c<sub>M</sub> &times; V<sub>L</sub></code> &nbsp;|&nbsp; <code>V<sub>L</sub> = n / c<sub>M</sub></code></p>
+        </div>
+
+        <div class="svg-stage single-col">
+          <div class="svg-card">
+            <div class="svg-card-header">
+              <h3 class="svg-card-title">Figura 3: Preparazione di una soluzione a molarità nota in matraccio tarato</h3>
+              <button type="button" class="btn btn-sm" data-export-png>📷 PNG 300 DPI</button>
+            </div>
+            <div class="svg-viewport">
+              <svg id="fig-03-molarita-matraccio" class="chem-svg" role="img" aria-label="Molarità e preparazione di una soluzione in matraccio tarato" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="flask-liquid" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.8" />
+                    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.8" />
+                  </linearGradient>
+                  <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563EB" />
+                  </marker>
+                </defs>
+                <g class="layer-backbone">
+                  <rect x="10" y="10" width="620" height="260" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" data-editable="true" />
+                  <path d="M 125 50 L 140 50 L 140 120 C 140 120, 95 170, 95 210 C 95 235, 120 240, 160 240 C 200 240, 225 235, 225 210 C 225 170, 180 120, 180 120 L 180 50 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="2.5" data-editable="true" />
+                  <path d="M 140 125 C 140 125, 96 170, 96 210 C 96 233, 118 238, 160 238 C 202 238, 224 233, 224 210 C 224 170, 180 125, 180 125 Z" fill="url(#flask-liquid)" data-editable="true" />
+                  <line x1="135" y1="100" x2="185" y2="100" stroke="#DC2626" stroke-width="2" stroke-dasharray="2,2" data-editable="true" />
+                  <circle cx="130" cy="180" r="3" fill="#1E3A8A" data-editable="true" />
+                  <circle cx="150" cy="195" r="3" fill="#1E3A8A" data-editable="true" />
+                  <circle cx="170" cy="175" r="3" fill="#1E3A8A" data-editable="true" />
+                  <circle cx="185" cy="190" r="3" fill="#1E3A8A" data-editable="true" />
+                  <circle cx="160" cy="215" r="3" fill="#1E3A8A" data-editable="true" />
+                  <circle cx="140" cy="210" r="3" fill="#1E3A8A" data-editable="true" />
+                  <circle cx="175" cy="212" r="3" fill="#1E3A8A" data-editable="true" />
+                </g>
+                <g class="layer-substituents">
+                  <path d="M 235 100 L 195 100" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arrow-blue)" data-editable="true" />
+                  <text x="242" y="103" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#DC2626" data-editable="true">Tacca di taratura (Volume esatto V)</text>
+                  <text x="242" y="175" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1D4ED8" data-editable="true">• Soluto = n (moli disciolte)</text>
+                  <text x="242" y="195" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0284C7" data-editable="true">• Soluzione = Volume totale in Litri (L)</text>
+                </g>
+                <g class="layer-numbering">
+                  <text x="320" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle" data-editable="true">LA MOLARITÀ (c<tspan baseline-shift="sub" font-size="75%">M</tspan>): CONCENTRAZIONE IN SOLUZIONE</text>
+                  <rect x="375" y="55" width="235" height="110" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" data-editable="true" />
+                  <text x="492" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="middle" data-editable="true">FORMULA DI DEFINIZIONE</text>
+                  <text x="492" y="110" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#1E3A8A" text-anchor="middle" data-editable="true">c<tspan baseline-shift="sub" font-size="70%">M</tspan> = <tspan font-weight="400">n</tspan> / <tspan font-weight="400">V<tspan baseline-shift="sub" font-size="65%">(L)</tspan></tspan></text>
+                  <text x="492" y="135" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#1E40AF" text-anchor="middle" data-editable="true">Unità di misura: mol / L (o M)</text>
+                  <text x="492" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-style="italic" fill="#3B82F6" text-anchor="middle" data-editable="true">"Moli di soluto per Litro di soluzione"</text>
+                  <rect x="375" y="178" width="235" height="65" rx="6" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" data-editable="true" />
+                  <text x="492" y="195" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#991B1B" text-anchor="middle" data-editable="true">ATTENZIONE ALL'UNITÀ DI VOLUME!</text>
+                  <text x="492" y="215" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#B91C1C" text-anchor="middle" data-editable="true">mL  ➔  dividi per 1000  ➔  L</text>
+                  <text x="492" y="233" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="#7F1D1D" text-anchor="middle" data-editable="true">Esempio: 250 mL = 0,250 L</text>
+                  <rect x="95" y="245" width="260" height="20" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" data-editable="true" />
+                  <text x="225" y="259" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#334155" text-anchor="middle" data-editable="true">Formule inverse:  n = c<tspan baseline-shift="sub" font-size="75%">M</tspan> × V<tspan baseline-shift="sub" font-size="75%">(L)</tspan>   •   V<tspan baseline-shift="sub" font-size="75%">(L)</tspan> = n / c<tspan baseline-shift="sub" font-size="75%">M</tspan></text>
+                </g>
+              </svg>
+            </div>
+            <div class="svg-controls">
+              <button type="button" class="btn active" data-toggle-layer=".layer-substituents">Annotazioni matraccio</button>
+              <button type="button" class="btn active" data-toggle-layer=".layer-numbering">Formule e conversione mL &rarr; L</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">⚠️ Il volume va sempre convertito in Litri!</div>
+          <p>Nelle consegne di laboratorio i volumi sono quasi sempre espressi in millilitri (mL). Prima di applicare la formula, dividi sempre per 1000: <code>250 mL = 0,250 L</code></p>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-question">Verifica rapida (Quiz 3): Quante moli di NaOH sono contenute in 200 mL di una soluzione 0,50 M?</p>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q3" data-correct="true" data-feedback="Perfetto! <em>V</em> = 0,200 L; <em>n</em> = 0,50 mol/L &times; 0,200 L = 0,10 mol."> <span>0,10 mol</span></label>
+            <label class="quiz-option"><input type="radio" name="q3" data-correct="false" data-feedback="Ricorda di convertire 200 mL in 0,200 L prima di moltiplicare."> <span>100 mol</span></label>
+            <label class="quiz-option"><input type="radio" name="q3" data-correct="false" data-feedback="Hai diviso il volume per la molarità anziché moltiplicare."> <span>0,40 mol</span></label>
+          </div>
+          <button type="button" class="btn btn-primary quiz-check-btn" style="margin-top: 12px;">Verifica risposta</button>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SEZIONE 4: Il Calcolo Stechiometrico Completo -->
+      <section id="sec-stechiometria" class="lesson-section" data-theme="blue">
+        <div class="section-header-row">
+          <h2>4. Il Calcolo Stechiometrico Completo</h2>
+          <span class="section-pill">Modulo 4</span>
+        </div>
+
+        <p class="prose">
+          I coefficienti di un'equazione bilanciata rappresentano il <strong>rapporto molare</strong> esatto con cui i reagenti si combinano e i prodotti si formano. Non puoi mai passare direttamente dai grammi (o millilitri) di una sostanza ai grammi di un'altra: devi sempre passare per il <strong>ponte delle moli</strong>.
+        </p>
+
+        <div class="svg-stage single-col">
+          <div class="svg-card">
+            <div class="svg-card-header">
+              <h3 class="svg-card-title">Figura 4: Il ponte stechiometrico: percorso obbligatorio nei calcoli di reazione</h3>
+              <button type="button" class="btn btn-sm" data-export-png>📷 PNG 300 DPI</button>
+            </div>
+            <div class="svg-viewport">
+              <svg id="fig-04-ponte-stechiometrico" class="chem-svg" role="img" aria-label="Il ponte stechiometrico: percorso obbligatorio nei calcoli di reazione" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrow-flow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563EB" />
+                  </marker>
+                  <filter id="shadow-box" x="-3%" y="-3%" width="106%" height="106%">
+                    <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.08" />
+                  </filter>
+                </defs>
+                <g class="layer-backbone">
+                  <rect x="10" y="10" width="620" height="260" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" data-editable="true" />
+                  <rect x="35" y="75" width="165" height="120" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="2" filter="url(#shadow-box)" data-editable="true" />
+                  <rect x="40" y="80" width="155" height="22" rx="4" fill="#F1F5F9" data-editable="true" />
+                  <rect x="235" y="75" width="170" height="120" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#shadow-box)" data-editable="true" />
+                  <rect x="240" y="80" width="160" height="22" rx="4" fill="#DBEAFE" data-editable="true" />
+                  <rect x="440" y="75" width="165" height="120" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="2" filter="url(#shadow-box)" data-editable="true" />
+                  <rect x="445" y="80" width="155" height="22" rx="4" fill="#F1F5F9" data-editable="true" />
+                </g>
+                <g class="layer-chain">
+                  <path d="M 120 195 L 120 220 L 250 220 L 250 195" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="3,3" data-editable="true" />
+                  <path d="M 200 115 L 230 115" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-flow)" data-editable="true" />
+                  <path d="M 320 148 L 320 172" fill="none" stroke="#D97706" stroke-width="2.5" marker-end="url(#arrow-flow)" data-editable="true" />
+                  <path d="M 405 115 L 435 115" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-flow)" data-editable="true" />
+                </g>
+                <g class="layer-numbering">
+                  <text x="320" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle" data-editable="true">IL "PONTE DELLE MOLI": PERCORSO OBBLIGATORIO IN 3 STEP</text>
+                  <text x="320" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#64748B" text-anchor="middle" data-editable="true">Reazione generica:  a A  +  b B  ➔  c C</text>
+                  <text x="117" y="95" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle" data-editable="true">STEP 1: DATO NOTO (A)</text>
+                  <text x="117" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle" data-editable="true">Massa m<tspan baseline-shift="sub" font-size="75%">A</tspan> (g)</text>
+                  <text x="117" y="137" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#64748B" text-anchor="middle" data-editable="true">oppure</text>
+                  <text x="117" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle" data-editable="true">Volume V<tspan baseline-shift="sub" font-size="75%">A</tspan> × c<tspan baseline-shift="sub" font-size="75%">M</tspan></text>
+                  <text x="117" y="178" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle" data-editable="true">Calcola n<tspan baseline-shift="sub" font-size="75%">A</tspan> = m / M</text>
+                  <text x="320" y="95" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="middle" data-editable="true">STEP 2: PONTE DELLE MOLI</text>
+                  <text x="320" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#1E3A8A" text-anchor="middle" data-editable="true">n<tspan baseline-shift="sub" font-size="75%">A</tspan> (moli A)</text>
+                  <text x="320" y="142" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="#D97706" text-anchor="middle" data-editable="true">× ( coeff. B / coeff. A )</text>
+                  <text x="320" y="185" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#1E3A8A" text-anchor="middle" data-editable="true">n<tspan baseline-shift="sub" font-size="75%">B</tspan> (moli B)</text>
+                  <text x="522" y="95" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle" data-editable="true">STEP 3: INCOGNITA (B)</text>
+                  <text x="522" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle" data-editable="true">Massa m<tspan baseline-shift="sub" font-size="75%">B</tspan> (g)</text>
+                  <text x="522" y="137" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#64748B" text-anchor="middle" data-editable="true">oppure</text>
+                  <text x="522" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle" data-editable="true">Volume V<tspan baseline-shift="sub" font-size="75%">B</tspan> (mL o L)</text>
+                  <text x="522" y="178" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle" data-editable="true">m<tspan baseline-shift="sub" font-size="75%">B</tspan> = n<tspan baseline-shift="sub" font-size="75%">B</tspan> × M<tspan baseline-shift="sub" font-size="75%">B</tspan></text>
+                  <rect x="50" y="222" width="540" height="30" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2" data-editable="true" />
+                  <text x="320" y="241" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#92400E" text-anchor="middle" data-editable="true">REGOLA CHIAVE: Non si passa MAI direttamente da grammi di A a grammi di B! Prima converti in moli!</text>
+                </g>
+              </svg>
+            </div>
+            <div class="svg-controls">
+              <button type="button" class="btn active" data-toggle-layer=".layer-chain">Flusso del percorso</button>
+              <button type="button" class="btn active" data-toggle-layer=".layer-numbering">Passaggi e formule</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-example">
+          <div class="callout-title">🧪 Esercizio guidato (step-by-step)</div>
+          <p><strong>Problema:</strong> Quanti millilitri di soluzione di HCl 0,40 M servono per reagire completamente con 5,0 g di CaCO<sub>3</sub> (<em>M</em> = 100,1 g/mol)?</p>
+          <ol class="step-timeline">
+            <li><span class="step-num">1</span><div><strong>Bilanciamento:</strong> CaCO<sub>3</sub>(s) + 2 HCl(aq) &rarr; CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</div></li>
+            <li><span class="step-num">2</span><div><strong>Moli del dato noto:</strong> <em>n</em>(CaCO<sub>3</sub>) = 5,0 g / 100,1 g/mol = 0,050 mol</div></li>
+            <li><span class="step-num">3</span><div><strong>Ponte molare:</strong> Dal rapporto 1 : 2, le moli di HCl necessarie sono: <em>n</em>(HCl) = 0,050 mol &times; (2 / 1) = 0,10 mol</div></li>
+            <li><span class="step-num">4</span><div><strong>Grandezza richiesta:</strong> <em>V</em>(HCl) = <em>n</em> / <em>c<sub>M</sub></em> = 0,10 mol / 0,40 mol/L = 0,25 L = 250 mL</div></li>
+          </ol>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-question">Verifica rapida (Quiz 4): Nella reazione N<sub>2</sub> + 3 H<sub>2</sub> &rarr; 2 NH<sub>3</sub>, quante moli di NH<sub>3</sub> si ottengono facendo reagire completamente 6,0 mol di H<sub>2</sub>?</p>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q4" data-correct="true" data-feedback="Ottimo! Rapporto H<sub>2</sub> : NH<sub>3</sub> = 3 : 2, quindi <em>n</em>(NH<sub>3</sub>) = 6,0 &times; (2/3) = 4,0 mol."> <span>4,0 mol</span></label>
+            <label class="quiz-option"><input type="radio" name="q4" data-correct="false" data-feedback="Hai moltiplicato per 2 senza dividere per il coefficiente 3 dell'idrogeno."> <span>12,0 mol</span></label>
+            <label class="quiz-option"><input type="radio" name="q4" data-correct="false" data-feedback="Hai invertito il rapporto stechiometrico: 3/2 invece di 2/3."> <span>9,0 mol</span></label>
+          </div>
+          <button type="button" class="btn btn-primary quiz-check-btn" style="margin-top: 12px;">Verifica risposta</button>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       DOCK EDITOR DOCENTE (attivabile con Alt+D o #edit, NASCOSTO di default)
+       ===================================================================== -->
+  <aside class="teacher-dock" id="teacherDock" aria-label="Strumenti di modifica docente">
+    <div class="teacher-dock-header">
+      <span class="teacher-badge">🛠️ Modalità Editor Docente</span>
+      <button type="button" class="btn btn-sm" id="btnCloseTeacherMode" title="Torna alla vista studente (Alt+D)">Esci (Alt+D)</button>
+    </div>
+    <div class="teacher-dock-actions">
+      <button type="button" class="btn" id="btnUndo" disabled>↩️ Annulla</button>
+      <button type="button" class="btn" id="btnToggleSelectedVisibility" disabled>👁️ Nascondi/Mostra elemento</button>
+      <button type="button" class="btn" id="btnRecolorSelected" disabled>🎨 Cambia colore</button>
+      <button type="button" class="btn" id="btnResetChanges">🔄 Ripristina originale</button>
+      <button type="button" class="btn btn-emerald" id="btnExportCleanHtml">💾 Salva HTML Pulito</button>
+    </div>
+    <div class="teacher-status" id="teacherStatus">
+      Suggerimento: clicca su un testo per modificarlo oppure clicca su un atomo/legame negli schemi SVG per selezionarlo.
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       SCRIPT 1: RUNTIME INTERATTIVO STUDENTE (sempre attivo)
+       ===================================================================== -->
+  <script id="student-runtime">
+    (function () {
+      // 0. Barra di avanzamento lettura + evidenziazione voce TOC attiva
+      const progressBar = document.getElementById('readingProgressBar');
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      const sections = tocLinks
+        .map(a => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar && docHeight > 0) {
+          progressBar.style.width = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) + '%';
+        }
+        let currentId = sections.length ? sections[0].id : '';
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 140) {
+            currentId = sec.id;
+          }
+        }
+        tocLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+        });
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // 1. Toggle layer sugli SVG (es. numerazione IUPAC, sostituenti, frecce)
+      document.querySelectorAll('[data-toggle-layer]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.svg-card');
+          if (!card) return;
+          const selector = btn.getAttribute('data-toggle-layer');
+          const targets = card.querySelectorAll(selector);
+          const isCurrentlyActive = btn.classList.contains('active');
+          btn.classList.toggle('active', !isCurrentlyActive);
+          targets.forEach(el => {
+            el.style.display = isCurrentlyActive ? 'none' : '';
+          });
+        });
+      });
+
+      // 2. Esportazione PNG ad alta risoluzione (300 DPI)
+      document.querySelectorAll('[data-export-png]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.svg-card');
+          const svg = card ? card.querySelector('svg') : null;
+          if (!svg) return;
+
+          const clone = svg.cloneNode(true);
+          clone.querySelectorAll('.is-selected').forEach(el => el.classList.remove('is-selected'));
+          const vb = svg.viewBox.baseVal;
+          const width = (vb && vb.width) ? vb.width : (svg.clientWidth || 640);
+          const height = (vb && vb.height) ? vb.height : (svg.clientHeight || 360);
+          const scale = 3.125; // ~300 DPI
+
+          clone.setAttribute('width', width * scale);
+          clone.setAttribute('height', height * scale);
+
+          const serializer = new XMLSerializer();
+          const svgString = serializer.serializeToString(clone);
+          const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(svgBlob);
+
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = width * scale;
+            canvas.height = height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0);
+            URL.revokeObjectURL(url);
+
+            const a = document.createElement('a');
+            const titleText = (card.querySelector('.svg-card-title')?.textContent || 'schema-chimico')
+              .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+            a.download = (titleText || 'schema-chimico') + '.png';
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+          };
+          img.src = url;
+        });
+      });
+
+      // 3. Quiz interattivi con feedback formativo
+      document.querySelectorAll('.quiz-item').forEach(quiz => {
+        const options = quiz.querySelectorAll('.quiz-option');
+        const checkBtn = quiz.querySelector('.quiz-check-btn');
+        const feedback = quiz.querySelector('.quiz-feedback');
+
+        options.forEach(opt => {
+          opt.addEventListener('click', () => {
+            options.forEach(o => o.classList.remove('selected'));
+            opt.classList.add('selected');
+            const radio = opt.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+          });
+        });
+
+        if (checkBtn && feedback) {
+          checkBtn.addEventListener('click', () => {
+            const chosen = quiz.querySelector('input[type="radio"]:checked');
+            if (!chosen) {
+              feedback.className = 'quiz-feedback incorrect';
+              feedback.textContent = 'Seleziona una risposta prima di verificare.';
+              return;
+            }
+            const isCorrect = chosen.getAttribute('data-correct') === 'true';
+            const customMsg = chosen.getAttribute('data-feedback') || '';
+            feedback.className = 'quiz-feedback ' + (isCorrect ? 'correct' : 'incorrect');
+            feedback.innerHTML = (isCorrect ? '✅ ' : '❌ ') + customMsg;
+          });
+        }
+      });
+    })();
+  </script>
+
+  <!-- =====================================================================
+       SCRIPT 2: MOTORE EDITOR DOCENTE (attivabile con Alt+D o #edit, zero dipendenze)
+       ===================================================================== -->
+  <script id="teacher-editor-script">
+    (function () {
+      const STORAGE_KEY = 'chimica_studio_lesson_' + ('moli-bilanciamento-molarita-stechiometria' || document.title);
+      const body = document.body;
+      const statusEl = document.getElementById('teacherStatus');
+      const btnUndo = document.getElementById('btnUndo');
+      const btnVis = document.getElementById('btnToggleSelectedVisibility');
+      const btnRecolor = document.getElementById('btnRecolorSelected');
+
+      let selectedSvgEl = null;
+      const undoStack = [];
+      const palette = ['#2563EB', '#DC2626', '#059669', '#D97706', '#7C3AED', '#0F172A'];
+      let paletteIdx = 0;
+
+      function setStatus(msg) {
+        if (statusEl) statusEl.textContent = msg;
+      }
+
+      function pushUndo(snapshot) {
+        undoStack.push(snapshot);
+        if (undoStack.length > 30) undoStack.shift();
+        if (btnUndo) btnUndo.disabled = undoStack.length === 0;
+      }
+
+      function saveDraft() {
+        try {
+          const payload = {
+            header: document.querySelector('header.lesson-header').innerHTML,
+            main: document.getElementById('lesson-main').innerHTML
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) { /* ignore quota errors */ }
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const payload = JSON.parse(raw);
+          if (payload.header) document.querySelector('header.lesson-header').innerHTML = payload.header;
+          if (payload.main) document.getElementById('lesson-main').innerHTML = payload.main;
+        } catch (e) { /* ignore parse errors */ }
+      }
+
+      function setTeacherMode(enabled) {
+        body.classList.toggle('teacher-mode', enabled);
+        const editableBlocks = document.querySelectorAll(
+          'header.lesson-header h1, .objectives-box, section.lesson-section h2, section.lesson-section p.prose, .callout p, .callout-title, .svg-card-title, .quiz-question, .quiz-option span'
+        );
+        editableBlocks.forEach(el => {
+          if (enabled) {
+            el.setAttribute('contenteditable', 'true');
+          } else {
+            el.removeAttribute('contenteditable');
+          }
+        });
+        if (!enabled && selectedSvgEl) {
+          selectedSvgEl.classList.remove('is-selected');
+          selectedSvgEl = null;
+          if (btnVis) btnVis.disabled = true;
+          if (btnRecolor) btnRecolor.disabled = true;
+        }
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.altKey && (e.key === 'd' || e.key === 'D')) {
+          e.preventDefault();
+          setTeacherMode(!body.classList.contains('teacher-mode'));
+        }
+      });
+
+      document.getElementById('btnCloseTeacherMode')?.addEventListener('click', () => {
+        setTeacherMode(false);
+      });
+
+      document.addEventListener('focusin', (e) => {
+        if (!body.classList.contains('teacher-mode')) return;
+        if (e.target && e.target.isContentEditable) {
+          pushUndo({ type: 'text', el: e.target, html: e.target.innerHTML });
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        if (!body.classList.contains('teacher-mode')) return;
+        if (e.target && e.target.isContentEditable) {
+          saveDraft();
+          setStatus('Modifica testuale salvata in bozza locale.');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!body.classList.contains('teacher-mode')) return;
+        const svgTarget = e.target.closest('svg [data-editable="true"]');
+        if (svgTarget) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (selectedSvgEl) selectedSvgEl.classList.remove('is-selected');
+          selectedSvgEl = svgTarget;
+          selectedSvgEl.classList.add('is-selected');
+          if (btnVis) btnVis.disabled = false;
+          if (btnRecolor) btnRecolor.disabled = false;
+          const label = svgTarget.getAttribute('aria-label') || svgTarget.id || svgTarget.tagName;
+          setStatus('Elemento SVG selezionato: ' + label);
+        }
+      }, true);
+
+      btnVis?.addEventListener('click', () => {
+        if (!selectedSvgEl) return;
+        const prevOpacity = selectedSvgEl.style.opacity || '1';
+        pushUndo({ type: 'style', el: selectedSvgEl, prop: 'opacity', val: prevOpacity });
+        const nextOpacity = prevOpacity === '0.12' ? '1' : '0.12';
+        selectedSvgEl.style.opacity = nextOpacity;
+        saveDraft();
+        setStatus(nextOpacity === '0.12' ? 'Elemento attenuato/nascosto.' : 'Elemento ripristinato.');
+      });
+
+      btnRecolor?.addEventListener('click', () => {
+        if (!selectedSvgEl) return;
+        const color = palette[paletteIdx % palette.length];
+        paletteIdx++;
+        const targets = selectedSvgEl.matches('path, line, circle, rect, text')
+          ? [selectedSvgEl]
+          : Array.from(selectedSvgEl.querySelectorAll('path, line, circle, rect, text'));
+        const prevAttrs = targets.map(t => ({
+          el: t,
+          stroke: t.getAttribute('stroke'),
+          fill: t.getAttribute('fill')
+        }));
+        pushUndo({ type: 'attrs', items: prevAttrs });
+        targets.forEach(t => {
+          if (t.hasAttribute('stroke') && t.getAttribute('stroke') !== 'none') t.setAttribute('stroke', color);
+          if (t.hasAttribute('fill') && t.getAttribute('fill') !== 'none') t.setAttribute('fill', color);
+        });
+        saveDraft();
+        setStatus('Colore elemento aggiornato a ' + color);
+      });
+
+      btnUndo?.addEventListener('click', () => {
+        const action = undoStack.pop();
+        if (!action) return;
+        if (action.type === 'text') action.el.innerHTML = action.html;
+        if (action.type === 'style') action.el.style[action.prop] = action.val;
+        if (action.type === 'attrs') {
+          action.items.forEach(item => {
+            if (item.stroke !== null) item.el.setAttribute('stroke', item.stroke);
+            if (item.fill !== null) item.el.setAttribute('fill', item.fill);
+          });
+        }
+        btnUndo.disabled = undoStack.length === 0;
+        saveDraft();
+        setStatus('Ultima modifica annullata.');
+      });
+
+      document.getElementById('btnResetChanges')?.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      });
+
+      document.getElementById('btnExportCleanHtml')?.addEventListener('click', () => {
+        const docClone = document.documentElement.cloneNode(true);
+        docClone.querySelector('body')?.classList.remove('teacher-mode');
+        docClone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+        docClone.querySelectorAll('.is-selected').forEach(el => el.classList.remove('is-selected'));
+        docClone.querySelector('#teacherDock')?.remove();
+        docClone.querySelector('#teacher-editor-script')?.remove();
+
+        const cleanHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const blob = new Blob([cleanHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = ('moli-bilanciamento-molarita-stechiometria' || 'lezione-chimica') + '-finale.html';
+        a.href = url;
+        a.click();
+        URL.revokeObjectURL(url);
+        setStatus('File HTML pulito esportato con successo (senza Dock editor).');
+      });
+
+      loadDraft();
+      if (window.location.hash === '#edit') {
+        setTeacherMode(true);
+      }
+    })();
+  </script>
+</body>
+</html>
